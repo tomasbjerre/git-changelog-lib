@@ -1,3 +1,8 @@
+## 5.0.3 (2026-12-02)
+
+### Dependency updates
+
+- update dependency gradle to v9.9.3 (#231) ([96c63](https://github.com/tomasbjerre/git-changelog-lib/commit/96c63fcc6bff486) renovate[bot])  
 ## 5.0.2 (2026-11-25)
 
 ### Bug Fixes
