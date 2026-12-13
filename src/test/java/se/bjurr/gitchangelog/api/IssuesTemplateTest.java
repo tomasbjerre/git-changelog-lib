@@ -33,7 +33,8 @@ public class IssuesTemplateTest extends AbstractTemplatesTest {
                    {{/commits}}
 
                   {{/authors}}
-                {{/issues}}""")
+                {{/issues}}\
+                """)
             .render();
 
     assertThat(rendered)

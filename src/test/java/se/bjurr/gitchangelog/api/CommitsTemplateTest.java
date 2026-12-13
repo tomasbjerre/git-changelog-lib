@@ -369,7 +369,8 @@ public class CommitsTemplateTest extends AbstractTemplatesTest {
 
                 {{#commits}}
                 {{> commit}}
-                {{/commits}}""")
+                {{/commits}}\
+                """)
             .withTemplateBaseDir("./src/test/resources/templatetest")
             .withTemplateSuffix(".partial")
             .render();

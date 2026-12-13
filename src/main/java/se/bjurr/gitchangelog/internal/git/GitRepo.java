@@ -120,10 +120,9 @@ public class GitRepo implements Closeable {
     if (!objectId.isPresent()) {
       objectId = Optional.ofNullable(this.getCommit(revision));
     }
-    return objectId.map(
-        id -> {
-          return new RevisionBoundary<ObjectId>(id, inclusivenessStrategy);
-        });
+    return objectId.map(id -> {
+      return new RevisionBoundary<ObjectId>(id, inclusivenessStrategy);
+    });
   }
 
   /**
@@ -331,22 +330,21 @@ public class GitRepo implements Closeable {
 
   private List<Ref> getTagCommitHashSortedByCommitTime(final Collection<Ref> refs) {
     return refs.stream()
-        .sorted(
-            (final Ref o1, final Ref o2) -> {
-              try {
-                final RevCommit revCommit1 =
-                    GitRepo.this.revWalk.lookupCommit(GitRepo.this.getPeeled(o1));
-                GitRepo.this.revWalk.parseHeaders(revCommit1);
-                final RevCommit revCommit2 =
-                    GitRepo.this.revWalk.lookupCommit(GitRepo.this.getPeeled(o2));
-                GitRepo.this.revWalk.parseHeaders(revCommit2);
-                return GitRepo.this
-                    .toGitCommit(revCommit1)
-                    .compareTo(GitRepo.this.toGitCommit(revCommit2));
-              } catch (final Exception e) {
-                throw new RuntimeException(e.getMessage(), e);
-              }
-            })
+        .sorted((final Ref o1, final Ref o2) -> {
+          try {
+            final RevCommit revCommit1 =
+                GitRepo.this.revWalk.lookupCommit(GitRepo.this.getPeeled(o1));
+            GitRepo.this.revWalk.parseHeaders(revCommit1);
+            final RevCommit revCommit2 =
+                GitRepo.this.revWalk.lookupCommit(GitRepo.this.getPeeled(o2));
+            GitRepo.this.revWalk.parseHeaders(revCommit2);
+            return GitRepo.this
+                .toGitCommit(revCommit1)
+                .compareTo(GitRepo.this.toGitCommit(revCommit2));
+          } catch (final Exception e) {
+            throw new RuntimeException(e.getMessage(), e);
+          }
+        })
         .collect(toList());
   }
 
@@ -472,17 +470,16 @@ public class GitRepo implements Closeable {
         this.commitsToInclude.stream().map(AnyObjectId::name).collect(Collectors.toSet());
     final List<String> tagsToRemove = new ArrayList<>();
 
-    commitsPerTag.forEach(
-        (tag, commits) -> {
-          final List<GitCommit> removeList =
-              commits.stream()
-                  .filter(c -> !toIncludeSet.contains(c.getHash()))
-                  .collect(Collectors.toList());
-          commits.removeAll(removeList);
-          if (commits.isEmpty()) {
-            tagsToRemove.add(tag);
-          }
-        });
+    commitsPerTag.forEach((tag, commits) -> {
+      final List<GitCommit> removeList =
+          commits.stream()
+              .filter(c -> !toIncludeSet.contains(c.getHash()))
+              .collect(Collectors.toList());
+      commits.removeAll(removeList);
+      if (commits.isEmpty()) {
+        tagsToRemove.add(tag);
+      }
+    });
     tagsToRemove.forEach(commitsPerTag::remove);
   }
 

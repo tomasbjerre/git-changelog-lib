@@ -176,7 +176,8 @@ public class GitChangelogApiTest {
                 """
                 {{#tags}}
                 ## {{name}} ({{tagDate .}})
-                {{/tags}}""") //
+                {{/tags}}\
+                """) //
             .withFromRevision(ZERO_COMMIT) //
             .withToRevision("unreleased-work") //
             .withFromRepo(this.repo.dir()) //
@@ -360,14 +361,13 @@ public class GitChangelogApiTest {
 
   @Test
   public void testThatReadableGroupMustExist() throws Exception {
-    assertThatThrownBy(
-            () ->
-                gitChangelogApiBuilder() //
-                    .withFromCommit(ZERO_COMMIT) //
-                    .withToRef("test") //
-                    .withReadableTagName("[0-9]+?") //
-                    .withFromRepo(this.repo.dir()) //
-                    .getChangelog())
+    assertThatThrownBy(() ->
+            gitChangelogApiBuilder() //
+                .withFromCommit(ZERO_COMMIT) //
+                .withToRef("test") //
+                .withReadableTagName("[0-9]+?") //
+                .withFromRepo(this.repo.dir()) //
+                .getChangelog())
         // Every tag in range (0.0.1, 1.0, test) contains a digit, so "[0-9]+?" - which has no
         // capturing group - fails on whichever one is processed first. Which tag that is isn't
         // part of the behavior under test, so only the fixed part of the message is checked.

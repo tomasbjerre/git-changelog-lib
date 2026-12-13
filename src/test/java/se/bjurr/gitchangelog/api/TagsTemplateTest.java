@@ -182,7 +182,8 @@ public class TagsTemplateTest extends AbstractTemplatesTest {
 
                   {{/authors}}
                  {{/issues}}
-                {{/tags}}""")
+                {{/tags}}\
+                """)
             .render();
 
     assertThat(rendered)
@@ -288,7 +289,8 @@ public class TagsTemplateTest extends AbstractTemplatesTest {
 
                    {{/commits}}
                  {{/issues}}
-                {{/tags}}""")
+                {{/tags}}\
+                """)
             .render();
 
     assertThat(rendered)

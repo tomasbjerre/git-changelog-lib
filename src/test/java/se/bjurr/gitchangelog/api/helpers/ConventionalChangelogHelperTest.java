@@ -50,7 +50,8 @@ public class ConventionalChangelogHelperTest extends AbstractHandlebarsHelperTes
                 \t{{/ifContainsType}}
 
                 {{/ifReleaseTag}}
-                {{/tags}}""")
+                {{/tags}}\
+                """)
             .render();
 
     assertThat(rendered)
