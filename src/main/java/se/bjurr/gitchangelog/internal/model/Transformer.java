@@ -56,12 +56,9 @@ public class Transformer {
         .map(authors::get)
         .map(this::toCommits)
         .filter(it -> !it.isEmpty())
-        .map(
-            (final List<Commit> commits) ->
-                new Author(
-                    commits.get(0).getAuthorName(),
-                    commits.get(0).getAuthorEmailAddress(),
-                    commits))
+        .map((final List<Commit> commits) ->
+            new Author(
+                commits.get(0).getAuthorName(), commits.get(0).getAuthorEmailAddress(), commits))
         .collect(toList());
   }
 
@@ -102,13 +99,12 @@ public class Transformer {
             .collect(Collectors.toList());
     final List<GitCommit> revertCommitsToRemove =
         revertedCommits.stream()
-            .map(
-                it -> {
-                  return revertCommits.stream()
-                      .filter(rc -> this.getRevertCommitHash(rc).equals(it.getHash()))
-                      .findFirst()
-                      .get();
-                })
+            .map(it -> {
+              return revertCommits.stream()
+                  .filter(rc -> this.getRevertCommitHash(rc).equals(it.getHash()))
+                  .findFirst()
+                  .get();
+            })
             .collect(toList());
     final List<GitCommit> fromWithoutReverted =
         from.stream()
@@ -117,27 +113,26 @@ public class Transformer {
 
     final List<GitCommit> filteredCommits =
         fromWithoutReverted.stream()
-            .filter(
-                gitCommit -> {
-                  final boolean messageMatches =
-                      compile(this.settings.getIgnoreCommitsIfMessageMatches(), DOTALL)
-                          .matcher(gitCommit.getMessage())
-                          .matches();
-                  if (messageMatches) {
-                    return false;
-                  }
+            .filter(gitCommit -> {
+              final boolean messageMatches =
+                  compile(this.settings.getIgnoreCommitsIfMessageMatches(), DOTALL)
+                      .matcher(gitCommit.getMessage())
+                      .matches();
+              if (messageMatches) {
+                return false;
+              }
 
-                  if (this.settings.getIgnoreCommitsIfOlderThan().isPresent()) {
-                    final boolean olderThan =
-                        gitCommit
-                            .getCommitTime()
-                            .isBefore(this.settings.getIgnoreCommitsIfOlderThan().get());
-                    if (olderThan) {
-                      return false;
-                    }
-                  }
-                  return true;
-                })
+              if (this.settings.getIgnoreCommitsIfOlderThan().isPresent()) {
+                final boolean olderThan =
+                    gitCommit
+                        .getCommitTime()
+                        .isBefore(this.settings.getIgnoreCommitsIfOlderThan().get());
+                if (olderThan) {
+                  return false;
+                }
+              }
+              return true;
+            })
             .collect(toList());
 
     return filteredCommits.stream().map(this::toCommit).collect(toList());
@@ -172,26 +167,25 @@ public class Transformer {
 
     final List<Tag> tags =
         gitTags.stream()
-            .map(
-                input -> {
-                  final List<GitCommit> gitCommits = input.getGitCommits();
-                  final List<ParsedIssue> parsedIssues =
-                      this.reduceParsedIssuesToOnlyGitCommits(allParsedIssues, gitCommits);
-                  final List<Commit> commits = Transformer.this.toCommits(gitCommits);
-                  final List<Author> authors = Transformer.this.toAuthors(gitCommits);
-                  final List<Issue> issues = Transformer.this.toIssues(parsedIssues);
-                  final List<IssueType> issueTypes = Transformer.this.toIssueTypes(parsedIssues);
-                  return new Tag(
-                      Transformer.toReadableTagName(
-                          input.getName(), this.settings.getReadableTagName()),
-                      input.findAnnotation().orElse(null),
-                      commits,
-                      authors,
-                      issues,
-                      issueTypes,
-                      input.getTagTime() != null ? Transformer.this.format(input.getTagTime()) : "",
-                      input.getTagTime() != null ? input.getTagTime().toEpochMilli() : -1L);
-                })
+            .map(input -> {
+              final List<GitCommit> gitCommits = input.getGitCommits();
+              final List<ParsedIssue> parsedIssues =
+                  this.reduceParsedIssuesToOnlyGitCommits(allParsedIssues, gitCommits);
+              final List<Commit> commits = Transformer.this.toCommits(gitCommits);
+              final List<Author> authors = Transformer.this.toAuthors(gitCommits);
+              final List<Issue> issues = Transformer.this.toIssues(parsedIssues);
+              final List<IssueType> issueTypes = Transformer.this.toIssueTypes(parsedIssues);
+              return new Tag(
+                  Transformer.toReadableTagName(
+                      input.getName(), this.settings.getReadableTagName()),
+                  input.findAnnotation().orElse(null),
+                  commits,
+                  authors,
+                  issues,
+                  issueTypes,
+                  input.getTagTime() != null ? Transformer.this.format(input.getTagTime()) : "",
+                  input.getTagTime() != null ? input.getTagTime().toEpochMilli() : -1L);
+            })
             .collect(Collectors.toList());
 
     return tags.stream()

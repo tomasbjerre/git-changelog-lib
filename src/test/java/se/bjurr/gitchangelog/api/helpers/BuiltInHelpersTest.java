@@ -168,7 +168,8 @@ public class BuiltInHelpersTest extends AbstractHandlebarsHelperTest {
 
                 ## StringHelpers
 
-                {{capitalizeFirst 'hello'}}""")
+                {{capitalizeFirst 'hello'}}\
+                """)
             .render();
 
     assertThat(rendered)

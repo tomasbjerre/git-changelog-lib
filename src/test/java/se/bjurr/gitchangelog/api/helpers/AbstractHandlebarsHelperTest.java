@@ -41,7 +41,8 @@ abstract class AbstractHandlebarsHelperTest {
                 """
                 Revert "[Gradle Release Plugin] - pre tag commit:  '1.94'."
 
-                This reverts commit 1edc0d71eccce51abfb5f62fdddfbe73913785f5.""",
+                This reverts commit 1edc0d71eccce51abfb5f62fdddfbe73913785f5.\
+                """,
                 "f",
                 "9")
             .commit("c10", "refactor!: doing major stuff", "f", "10")
@@ -50,7 +51,8 @@ abstract class AbstractHandlebarsHelperTest {
                 """
                 refactor!: using both ! and br
 
-                BREAKING CHANGE: refactor to use JavaScript features not available in Node 6.""",
+                BREAKING CHANGE: refactor to use JavaScript features not available in Node 6.\
+                """,
                 "f",
                 "11")
             .commit(
@@ -58,7 +60,8 @@ abstract class AbstractHandlebarsHelperTest {
                 """
                 refactor: using only br
 
-                BREAKING CHANGE: refactor to use JavaScript features not available in Node 6.""",
+                BREAKING CHANGE: refactor to use JavaScript features not available in Node 6.\
+                """,
                 "f",
                 "12")
             .commit(
@@ -66,7 +69,8 @@ abstract class AbstractHandlebarsHelperTest {
                 """
                 feat: allow provided config object to extend other configs
 
-                BREAKING CHANGE: `extends` key in config file is now used for extending other config files""",
+                BREAKING CHANGE: `extends` key in config file is now used for extending other config files\
+                """,
                 "f",
                 "13")
             .commit(
@@ -79,7 +83,8 @@ abstract class AbstractHandlebarsHelperTest {
                 on typos fixed.
 
                 Reviewed-by: Z
-                Refs #133""",
+                Refs #133\
+                """,
                 "f",
                 "14")
             .commit(
@@ -97,7 +102,8 @@ abstract class AbstractHandlebarsHelperTest {
 
                 first-token-here: value of first token
                 second line of first token
-                second-token-here: value of second token""",
+                second-token-here: value of second token\
+                """,
                 "f",
                 "15");
 

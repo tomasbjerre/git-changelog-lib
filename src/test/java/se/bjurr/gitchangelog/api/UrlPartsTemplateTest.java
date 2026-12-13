@@ -18,7 +18,8 @@ public class UrlPartsTemplateTest extends AbstractTemplatesTest {
                 urlParts: {{urlParts}}
                 urlParts.0: {{urlParts.0}}
                 urlParts.1: {{urlParts.1}}
-                urlParts.2: {{urlParts.2}}""")
+                urlParts.2: {{urlParts.2}}\
+                """)
             .render();
 
     assertThat(rendered)
