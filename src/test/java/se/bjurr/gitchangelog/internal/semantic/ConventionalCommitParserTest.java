@@ -106,6 +106,15 @@ public class ConventionalCommitParserTest {
         "feat(namespaceA ,namespaceB): add polish language", List.of("namespaceA", "namespaceB"));
     this.test(
         "feat(namespaceA , namespaceB): add polish language", List.of("namespaceA", "namespaceB"));
+    this.test("feat(@acme/core): add polish language", List.of("@acme/core"));
+    this.test("feat(c++, c#): add polish language", List.of("c++", "c#"));
+    this.test("feat(språk): add polish language", List.of("språk"));
+  }
+
+  @Test
+  public void testThatScopeDoesNotSpanParensOrLines() {
+    this.test("call(a(b)): add polish language", List.of());
+    this.test("call(@acme\n\nsee: the docs", List.of());
   }
 
   private void test(final String given, final List<String> expected) {
