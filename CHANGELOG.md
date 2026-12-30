@@ -1,3 +1,25 @@
+## 5.0.4 (2026-12-30)
+
+### Bug Fixes
+
+-  allow any character except parens in scope ([26041](https://github.com/tomasbjerre/git-changelog-lib/commit/260415a3248022d) bardrop)  
+
+### Dependency updates
+
+- update dependency org.wiremock:wiremock-standalone to v3.13.3 (#238) ([c97ca](https://github.com/tomasbjerre/git-changelog-lib/commit/c97cadbb26c8a2c) renovate[bot])  
+- update dependency com.github.jknack:handlebars to v4.6.1 (#237) ([22f10](https://github.com/tomasbjerre/git-changelog-lib/commit/22f107f38dc5ea2) renovate[bot])  
+- update dependency tools.jackson.core:jackson-databind to v3.3.1 (#236) ([8b062](https://github.com/tomasbjerre/git-changelog-lib/commit/8b062a58dcf6445) renovate[bot])  
+- update dependency com.github.jknack:handlebars to v4.6.0 (#234) ([dcf6e](https://github.com/tomasbjerre/git-changelog-lib/commit/dcf6e20af8da309) renovate[bot])  
+- update dependency gradle to v9.9.4 (#233) ([906dc](https://github.com/tomasbjerre/git-changelog-lib/commit/906dc0c72d60cfd) renovate[bot])  
+### Other changes
+
+**Merge pull request #240 from bardrop-oss/fix-scope-any-character**
+
+* fix: allow any character except parens in scope 
+
+[848cc](https://github.com/tomasbjerre/git-changelog-lib/commit/848cc2e601448f4) Tomas Bjerre *2026-12-30 05:41:51*
+
+
 ## 5.0.3 (2026-12-02)
 
 ### Dependency updates
