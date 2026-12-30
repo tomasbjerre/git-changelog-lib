@@ -107,6 +107,17 @@ public class SemanticVersioningTest {
   }
 
   @Test
+  public void testMajorExclamationWithPackageNameAsScope() throws Throwable {
+    this.tags.add("v1.0.0");
+    this.commits.add("feat(@acme/core)!: whatever");
+
+    final SemanticVersion highestVersion = SemanticVersioning.getHighestVersion(this.tags);
+    assertThat(highestVersion + " -> " + this.sut.getNextVersion(highestVersion)) //
+        .isEqualTo("1.0.0 -> 2.0.0");
+    assertThat(this.sut.getNextVersion(highestVersion).getVersionStep()).isEqualTo(MAJOR);
+  }
+
+  @Test
   public void testMajorBreaking() throws Throwable {
     this.tags.add("v1.0.0");
     this.commits.add("feat: whatever\n\nBREAKING CHANGE: this is a text");
